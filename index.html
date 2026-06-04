@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e16">
+<title>₿ BTC 市場週期判讀 · 2026/6</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#0b0e16;--card:#151a27;--card2:#1c2233;--line:#262d40;
+    --txt:#e8ecf6;--dim:#8b95ad;--gold:#f7931a;
+    --green:#22c55e;--red:#ef4444;--amber:#f59e0b;--blue:#3b82f6;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Segoe UI",sans-serif;
+    line-height:1.5;padding-bottom:40px;overflow-x:hidden}
+  .wrap{max-width:480px;margin:0 auto;padding:0 14px}
+  /* ===== header ===== */
+  header{position:sticky;top:0;z-index:20;background:rgba(11,14,22,.82);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 0}
+  .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .hd .ttl{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px}
+  .btc{width:26px;height:26px;border-radius:50%;background:var(--gold);
+    display:grid;place-items:center;color:#000;font-weight:900;font-size:15px}
+  .date{font-size:11px;color:var(--dim);background:var(--card2);
+    padding:3px 8px;border-radius:20px;border:1px solid var(--line);white-space:nowrap}
+  .px{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+  .px b{font-size:26px;font-weight:800;letter-spacing:-.5px}
+  .px .dn{color:var(--red);font-weight:700;font-size:14px;
+    background:rgba(239,68,68,.12);padding:2px 8px;border-radius:8px}
+  .px .sub{color:var(--dim);font-size:11px;margin-left:auto}
+  /* ===== generic ===== */
+  section{margin-top:18px}
+  .lbl{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;
+    color:var(--dim);margin-bottom:9px;letter-spacing:.5px}
+  .lbl .ic{font-size:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px}
+  /* ===== hero verdict ===== */
+  .hero{background:linear-gradient(160deg,#19223a,#141a28);
+    border:1px solid var(--line);border-radius:20px;padding:18px;text-align:center;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 80% at 30% 0%,rgba(247,147,26,.14),transparent 60%)}
+  .hero>*{position:relative}
+  .hero .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--amber);
+    background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.3);
+    padding:4px 12px;border-radius:20px;margin-bottom:12px}
+  .hero h1{font-size:21px;font-weight:800;line-height:1.35;margin-bottom:6px}
+  .hero h1 .g{color:var(--green)}.hero h1 .r{color:var(--red)}
+  .hero p{font-size:12.5px;color:var(--dim);margin-top:8px}
+  /* spectrum */
+  .spec{margin:16px 0 4px}
+  .spec .bar{height:13px;border-radius:8px;position:relative;
+    background:linear-gradient(90deg,#16a34a,#22c55e 22%,#eab308 55%,#f97316 78%,#ef4444)}
+  .spec .mk{position:absolute;top:-6px;width:4px;height:25px;background:#fff;
+    border-radius:3px;box-shadow:0 0 0 3px rgba(11,14,22,.6),0 2px 8px rgba(0,0,0,.5)}
+  .spec .mk:after{content:"📍";position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:15px}
+  .spec .ends{display:flex;justify-content:space-between;font-size:11px;margin-top:9px;font-weight:700}
+  .spec .ends .l{color:var(--green)}.spec .ends .r{color:var(--red)}
+  /* ===== gauges ===== */
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .gauge{background:var(--card);border:1px solid var(--line);border-radius:15px;
+    padding:11px 6px 9px;text-align:center}
+  .gauge svg{width:100%;height:auto;display:block}
+  .gauge .v{font-size:22px;font-weight:800;margin-top:-30px}
+  .gauge .n{font-size:11px;color:var(--dim);margin-top:14px;font-weight:600}
+  .gauge .s{font-size:10.5px;font-weight:700;margin-top:3px}
+  /* ===== price journey ===== */
+  .pj svg{width:100%;height:auto;display:block;border-radius:12px}
+  .pj .legend{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:6px}
+  /* ===== state cards ===== */
+  .states{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .st{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:12px;display:flex;align-items:center;gap:10px}
+  .st .em{font-size:24px}
+  .st .tx b{display:block;font-size:13.5px}
+  .st .tx span{font-size:10.5px;color:var(--dim)}
+  .st.no{opacity:.55}
+  .st.yes{border-color:rgba(34,197,94,.4);background:linear-gradient(160deg,rgba(34,197,94,.08),var(--card))}
+  .st.yes.warn{border-color:rgba(245,158,11,.4);background:linear-gradient(160deg,rgba(245,158,11,.08),var(--card))}
+  /* ===== chips ===== */
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .colhd{font-size:12px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .colhd.g{color:var(--green)}.colhd.r{color:var(--red)}
+  .chip{display:flex;align-items:center;gap:7px;font-size:11.5px;
+    background:var(--card2);border:1px solid var(--line);border-radius:10px;
+    padding:7px 9px;margin-bottom:7px;font-weight:600}
+  .chip .d{width:7px;height:7px;border-radius:50%;flex:none}
+  .chip.g .d{background:var(--green)}.chip.r .d{background:var(--red)}
+  .chip small{color:var(--dim);font-weight:500;margin-left:auto;font-size:10px}
+  /* ===== callout ===== */
+  .call{background:linear-gradient(160deg,rgba(247,147,26,.1),var(--card));
+    border:1px solid rgba(247,147,26,.35);border-radius:16px;padding:15px}
+  .call h3{font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .call ul{list-style:none}
+  .call li{font-size:12px;color:#cfd6e6;padding:7px 0;border-top:1px dashed var(--line);
+    display:flex;gap:8px}
+  .call li:first-child{border:0}
+  .call li .e{flex:none}
+  .call b.hl{color:var(--gold)}
+  /* ===== zones ===== */
+  .zone{border-radius:14px;padding:13px;margin-bottom:10px;border:1px solid var(--line)}
+  .zone.sell{background:linear-gradient(160deg,rgba(239,68,68,.1),var(--card));border-color:rgba(239,68,68,.3)}
+  .zone.buy{background:linear-gradient(160deg,rgba(34,197,94,.1),var(--card));border-color:rgba(34,197,94,.3)}
+  .zone.risk{background:linear-gradient(160deg,rgba(245,158,11,.1),var(--card));border-color:rgba(245,158,11,.3)}
+  .zone .zh{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;margin-bottom:6px}
+  .zone .zh .px2{margin-left:auto;font-size:12px;font-weight:800}
+  .zone .sell-px{color:var(--red)}.zone .buy-px{color:var(--green)}.zone .risk-px{color:var(--amber)}
+  .zone p{font-size:11.5px;color:var(--dim)}
+  .zone .sig{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .zone .sig span{font-size:10px;background:var(--card2);border:1px solid var(--line);
+    padding:3px 7px;border-radius:7px;color:#cfd6e6}
+  /* ===== confidence bar ===== */
+  .conf{display:flex;align-items:center;gap:12px}
+  .conf .ring{flex:none}
+  .conf .ct b{font-size:15px}.conf .ct p{font-size:11.5px;color:var(--dim);margin-top:3px}
+  /* ===== footer ===== */
+  footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:10.5px;color:var(--dim);line-height:1.7}
+  footer a{color:var(--blue);text-decoration:none}
+  .disc{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:11px;font-size:10.5px;color:var(--dim);margin-top:10px}
+  .src{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .src a{font-size:10px;background:var(--card2);border:1px solid var(--line);
+    padding:4px 9px;border-radius:8px;color:#aeb8cf;text-decoration:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="hd">
+    <div class="ttl"><span class="btc">₿</span>BTC 市場週期判讀</div>
+    <span class="date">📅 數據 2026/6/4</span>
+  </div>
+  <div class="px"><b>$65,000</b><span class="dn">▼ 48% 距高點</span>
+    <span class="sub">ATH $126,198<br>2025/10/6</span></div>
+</div></header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section>
+    <div class="hero">
+      <span class="tag">⚡ 綜合判定 · 信心度 中高</span>
+      <h1>現在<span class="r">不是該出貨的高點</span><br>而是<span class="g">空頭修正後段 → 進入吸籌區</span></h1>
+      <div class="spec">
+        <div class="bar"><div class="mk" style="left:30%"></div></div>
+        <div class="ends"><span class="l">🟢 底部吸籌</span><span class="r">高點出貨 🔴</span></div>
+      </div>
+      <p>估值已深折價、貼近歷史大底線;但中線槓桿與 ETF 流出未清,底部尚未完全確認 → <b style="color:var(--txt)">分批布局 ＞ 一次梭哈</b></p>
+    </div>
+  </section>
+
+  <!-- GAUGES -->
+  <section>
+    <div class="lbl"><span class="ic">📊</span>三大溫度計</div>
+    <div class="g3">
+      <div class="gauge" data-g="fng"><div class="n">恐懼貪婪</div><div class="s" style="color:var(--red)">極度恐懼</div></div>
+      <div class="gauge" data-g="mvrv"><div class="n">MVRV Z-Score</div><div class="s" style="color:var(--green)">深度折價</div></div>
+      <div class="gauge" data-g="dd"><div class="n">距高點回撤</div><div class="s" style="color:var(--amber)">深度修正</div></div>
+    </div>
+  </section>
+
+  <!-- PRICE JOURNEY -->
+  <section>
+    <div class="lbl"><span class="ic">📉</span>本輪價格軌跡</div>
+    <div class="card pj">
+      <svg viewBox="0 0 320 150" preserveAspectRatio="none" aria-label="price journey">
+        <defs>
+          <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f7931a" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#f7931a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="0" y1="40" x2="320" y2="40" stroke="#262d40" stroke-dasharray="3 4"/>
+        <polygon points="18,22 110,128 205,103 302,118 302,140 18,140" fill="url(#fill)"/>
+        <polyline points="18,22 110,128 205,103 302,118" fill="none" stroke="#f7931a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="18" cy="22" r="4" fill="#ef4444"/>
+        <circle cx="110" cy="128" r="4" fill="#22c55e"/>
+        <circle cx="205" cy="103" r="3.5" fill="#eab308"/>
+        <circle cx="302" cy="118" r="5" fill="#fff" stroke="#f7931a" stroke-width="2"/>
+        <text x="18" y="14" fill="#e8ecf6" font-size="10" font-weight="700">$126k</text>
+        <text x="92" y="142" fill="#22c55e" font-size="9">$60k 低</text>
+        <text x="180" y="96" fill="#eab308" font-size="9">$74.5k</text>
+        <text x="270" y="112" fill="#fff" font-size="10" font-weight="800">$65k</text>
+      </svg>
+      <div class="legend"><span>2025/10 頂</span><span>2026/02 低</span><span>5月反彈</span><span>現在 6月</span></div>
+    </div>
+  </section>
+
+  <!-- STATE CARDS -->
+  <section>
+    <div class="lbl"><span class="ic">🎯</span>四種狀態判定</div>
+    <div class="states">
+      <div class="st no"><span class="em">🔴</span><div class="tx"><b>❌ 高點出貨</b><span>已跌48%·鏈上未過熱</span></div></div>
+      <div class="st no"><span class="em">🚀</span><div class="tx"><b>❌ 強多頭</b><span>峰值已過·動能向下</span></div></div>
+      <div class="st yes warn"><span class="em">🐻</span><div class="tx"><b>✅ 空頭/修正</b><span>下跌後段</span></div></div>
+      <div class="st yes"><span class="em">🛒</span><div class="tx"><b>✅ 底部吸籌</b><span>長線價值區·前中段</span></div></div>
+    </div>
+  </section>
+
+  <!-- CROSS VALIDATION -->
+  <section>
+    <div class="lbl"><span class="ic">⚖️</span>多指標交叉驗證</div>
+    <div class="twocol">
+      <div>
+        <div class="colhd g">🟢 長線吸籌訊號</div>
+        <div class="chip g"><span class="d"></span>MVRV Z 0.34<small>高</small></div>
+        <div class="chip g"><span class="d"></span>全週期 MVRV ~2x<small>高</small></div>
+        <div class="chip g"><span class="d"></span>貼 200 週均線<small>高</small></div>
+        <div class="chip g"><span class="d"></span>Mayer ~1.0<small>高</small></div>
+        <div class="chip g"><span class="d"></span>Pi Cycle 未觸發<small>高</small></div>
+        <div class="chip g"><span class="d"></span>F&amp;G 極度恐懼<small>中高</small></div>
+      </div>
+      <div>
+        <div class="colhd r">🔴 中線偏空訊號</div>
+        <div class="chip r"><span class="d"></span>ETF −$3.4B/週<small>高</small></div>
+        <div class="chip r"><span class="d"></span>未平倉 773k<small>中高</small></div>
+        <div class="chip r"><span class="d"></span>資金費率 +10%<small>中高</small></div>
+        <div class="chip r"><span class="d"></span>清算 $1.35B 多<small>中</small></div>
+        <div class="chip r"><span class="d"></span>殖利率上行<small>中</small></div>
+        <div class="chip r"><span class="d"></span>資金輪動 AI 股<small>中</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETF WARNING -->
+  <section>
+    <div class="lbl"><span class="ic">⚠️</span>ETF 時代:舊閾值會騙你</div>
+    <div class="call">
+      <h3>🏛️ 機構把週期「壓平」了</h3>
+      <ul>
+        <li><span class="e">📉</span><div>本輪峰值 MVRV 僅 <b class="hl">~2x</b>(歷史頂 4–6x),Z-Score 從沒破 7 → <b>死守舊閾值會錯過 2025/10 的頂</b></div></li>
+        <li><span class="e">🧲</span><div>ETP <b class="hl">~7%</b> + 上市公司 <b class="hl">&gt;5%</b> 籌碼鎖倉,振幅被壓扁、週期被拉長</div></li>
+        <li><span class="e">🧭</span><div>長線改看<b>成本基礎類</b>(已實現價/200週均線/Mayer);中線改看 <b>ETF流向+資金費率+OI</b></div></li>
+        <li><span class="e">❓</span><div>「週期已死」vs「週期仍在只是壓縮」<b>尚無定論</b> → 保留兩手準備</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ZONES -->
+  <section>
+    <div class="lbl"><span class="ic">🧭</span>實戰區間</div>
+    <div class="zone sell">
+      <div class="zh">🔴 出貨區<span class="px2 sell-px">非現在</span></div>
+      <p>本輪減碼區是 2025/10 的 $120k+。需 Pi Cycle 觸發＋ETF 連續大額淨流入＋F&amp;G&gt;80 才重回。</p>
+    </div>
+    <div class="zone buy">
+      <div class="zh">🟢 吸籌區<span class="px2 buy-px">現在 $65k</span></div>
+      <p>已進長線價值區。等「加碼確認」訊號全到再重押：</p>
+      <div class="sig"><span>MVRV Z 轉負</span><span>F&amp;G 個位數</span><span>ETF 轉淨流入</span><span>費率轉負</span><span>清算潮縮小</span></div>
+    </div>
+    <div class="zone risk">
+      <div class="zh">⚠️ 風險區<span class="px2 risk-px">$50–60k</span></div>
+      <p>槓桿未清＋ETF 流出 → 可能再下探 $50–60k(空方劇本 $35–42k)。<b style="color:var(--txt)">分批布局,留彈藥。</b></p>
+    </div>
+  </section>
+
+  <!-- CONFIDENCE -->
+  <section>
+    <div class="card conf">
+      <svg class="ring" width="62" height="62" viewBox="0 0 62 62">
+        <circle cx="31" cy="31" r="26" fill="none" stroke="#262d40" stroke-width="7"/>
+        <circle cx="31" cy="31" r="26" fill="none" stroke="#22c55e" stroke-width="7"
+          stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="49"
+          transform="rotate(-90 31 31)"/>
+        <text x="31" y="36" text-anchor="middle" fill="#e8ecf6" font-size="15" font-weight="800">70%</text>
+      </svg>
+      <div class="ct">
+        <b>整體信心度:中高</b>
+        <p>「非頂部/已進價值區」= 高信心 ·<br>「精確底點與中線轉折時點」= 中信心</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="disc">⚠️ 本頁為基於公開數據的指標研究彙整,<b>非投資建議</b>。加密市場波動劇烈,請自行判斷風險。數據截至 2026/6/4。</div>
+
+  <footer>
+    <b style="color:#aeb8cf">主要來源</b>
+    <div class="src">
+      <a href="https://insights.glassnode.com/mastering-the-mvrv-ratio/" target="_blank" rel="noopener">Glassnode</a>
+      <a href="https://www.fidelitydigitalassets.com/research-and-insights/bitcoins-four-year-cycle-over" target="_blank" rel="noopener">Fidelity</a>
+      <a href="https://www.coindesk.com/markets/2026/06/02/bitcoin-derivatives-markets-flashing-warning-signs-as-price-plunges-below-usd70-000" target="_blank" rel="noopener">CoinDesk</a>
+      <a href="https://www.coinglass.com/pro/i/bitcoin-mvrv-zscore" target="_blank" rel="noopener">CoinGlass</a>
+      <a href="https://charts.checkonchain.com/" target="_blank" rel="noopener">Checkonchain</a>
+      <a href="https://experts.bitwiseinvestments.com/cio-memos/the-four-year-cycle-is-dead-welcome-to-the-ten-year-grind" target="_blank" rel="noopener">Bitwise</a>
+    </div>
+    <p style="margin-top:10px">由 deep-research 多源對抗式驗證彙整 · 110 agents / 27 sources</p>
+  </footer>
+</div>
+
+<script>
+// ---- 半圓儀表 ----
+function gauge(frac, color, val){
+  frac=Math.max(0,Math.min(1,frac));
+  const a=frac*Math.PI, x=100-90*Math.cos(a), y=100-90*Math.sin(a);
+  const large=0, sweep=1;
+  return `<svg viewBox="0 0 200 120">
+    <path d="M10 100 A90 90 0 0 1 190 100" fill="none" stroke="#262d40" stroke-width="13" stroke-linecap="round"/>
+    <path d="M10 100 A90 90 0 ${large} ${sweep} ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${color}" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#fff" stroke="${color}" stroke-width="3"/>
+    <text x="100" y="92" text-anchor="middle" fill="#e8ecf6" font-size="30" font-weight="800">${val}</text>
+  </svg>`;
+}
+const G={
+  fng:  {f:0.11, c:'#ef4444', v:'11'},
+  mvrv: {f:(0.34+1)/9, c:'#22c55e', v:'0.34'},  // 量尺 -1~8
+  dd:   {f:0.56, c:'#f59e0b', v:'48%'}           // 量尺 0~85%
+};
+document.querySelectorAll('.gauge').forEach(el=>{
+  const g=G[el.dataset.g];
+  el.insertAdjacentHTML('afterbegin', gauge(g.f,g.c,g.v));
+});
+</script>
+</body>
+</html>
